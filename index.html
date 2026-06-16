@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Schedule Organizer — Export to Calendar</title>
+  <meta name="description" content="Organize your university class schedule and export it as a calendar file (.ics) you can import into Google Calendar, Apple Calendar, or Outlook." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <button id="themeToggle" class="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">🌙</button>
+
+  <header class="site-header">
+    <h1>📅 Class Schedule Organizer</h1>
+    <p class="tagline">Build your weekly schedule once, then export it to your calendar.</p>
+  </header>
+
+  <main>
+    <section class="panel active">
+      <h2>Your semester</h2>
+      <p class="hint">Set the date range your classes repeat over. Used to build the calendar export.</p>
+      <div class="semester-dates">
+        <div class="field" style="margin:0">
+          <label for="semesterStart">Semester starts</label>
+          <input type="date" id="semesterStart" />
+        </div>
+        <div class="field" style="margin:0">
+          <label for="semesterEnd">Semester ends</label>
+          <input type="date" id="semesterEnd" />
+        </div>
+      </div>
+
+      <h2>Your classes</h2>
+      <p class="hint">Add each class with the days it meets and its time.</p>
+      <div id="classList"></div>
+
+      <button class="btn-secondary" id="addClass">+ Add class</button>
+
+      <h2>Breaks &amp; holidays <span style="font-weight:400;color:var(--text-dim);font-size:0.9rem">(optional)</span></h2>
+      <p class="hint">Add dates to skip — classes on these days won't be added to your calendar. Leave the end date blank for a single day, or set it for a range like spring break.</p>
+      <div id="holidayList"></div>
+      <button class="btn-secondary" id="addHoliday">+ Add break</button>
+
+      <button class="btn" id="exportIcs">📥 Export to calendar (.ics)</button>
+      <div class="result" id="exportResult" aria-live="polite"></div>
+
+      <p class="hint" style="margin-top:1.5rem">
+        After downloading, import the <code>.ics</code> file into
+        <strong>Google Calendar</strong> (Settings → Import &amp; export),
+        <strong>Apple Calendar</strong> (File → Import), or
+        <strong>Outlook</strong> (File → Open &amp; Export → Import).
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with vanilla HTML, CSS &amp; JS — no dependencies. Your schedule is saved in your browser.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
